@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERS — Rodolphe Torres Tirado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #040b18;
+      --bg-mid: #08152b;
+      --gold-light: #ffe6a0;
+      --gold-main: #e6b85c;
+      --gold-dark: #b3842d;
+      --cyan: #3fd8ff;
+      --cyan-soft: rgba(63, 216, 255, 0.16);
+      --glass-bg: rgba(9, 22, 43, 0.62);
+      --glass-panel: rgba(6, 16, 33, 0.78);
+      --border-gold: rgba(230, 184, 92, 0.34);
+      --text-main: #f3f6fb;
+      --text-muted: #93a7c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 72% 42%, rgba(63, 216, 255, 0.11), transparent 38%),
+        radial-gradient(circle at 68% 45%, rgba(230, 184, 92, 0.12), transparent 46%),
+        radial-gradient(circle at 15% 15%, #0d2242 0%, var(--bg-deep) 65%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Fond étoilé subtil */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(1px 1px at 18% 28%, rgba(255, 230, 160, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 82% 22%, rgba(63, 216, 255, 0.45), transparent),
+        radial-gradient(1px 1px at 44% 74%, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 65% 18%, rgba(255, 230, 160, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 29% 86%, rgba(63, 216, 255, 0.3), transparent);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* EN-TÊTE */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 36px;
+      border-bottom: 1px solid rgba(230, 184, 92, 0.2);
+      background: rgba(4, 11, 24, 0.65);
+      backdrop-filter: blur(14px);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold-main);
+      background: linear-gradient(145deg, rgba(16, 36, 68, 0.9), rgba(5, 13, 28, 0.95));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(230, 184, 92, 0.18), inset 0 0 12px rgba(63, 216, 255, 0.12);
+    }
+
+    .brand-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      background: linear-gradient(90deg, var(--gold-main), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-main);
+      opacity: 0.88;
+      margin-top: 3px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 440px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 18px 11px 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 184, 92, 0.28);
+      background: rgba(10, 24, 48, 0.7);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 16px rgba(63, 216, 255, 0.2);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-main);
+      opacity: 0.8;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(10, 26, 51, 0.85);
+      border: 1px solid rgba(63, 216, 255, 0.35);
+      color: var(--cyan);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sync-pill:hover {
+      border-color: var(--gold-main);
+      box-shadow: 0 0 14px rgba(63, 216, 255, 0.22);
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .admin-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-gold);
+      font-size: 0.82rem;
+    }
+
+    .admin-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-main), var(--cyan));
+      color: #040b18;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    /* CONTENU PRINCIPAL */
+    main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 3
