@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061522">
+<title>Calendrier égyptien</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#dfbd78;--gold-light:#f6e5b7;--cyan:#69e8ec;--ink:#f1f8f6;--muted:#a9bdc2;--line:#cba95d88}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:14px Inter,system-ui,sans-serif;color:var(--ink)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 18% 20%,#193345 0,#091a2b 34%,#030b16 82%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 7% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 22% 44%,#e9d8a8 60%,transparent),radial-gradient(1.5px 1.5px at 48% 16%,#fff 60%,transparent),radial-gradient(1px 1px at 72% 31%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 12%,#d9c58f 60%,transparent),radial-gradient(1px 1px at 62% 72%,#fff 60%,transparent),radial-gradient(1px 1px at 13% 83%,#fff 60%,transparent),radial-gradient(1px 1px at 93% 68%,#fff 60%,transparent);background-size:100% 100%}
+button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.shell{width:min(1540px,100%);margin:auto;padding:16px}
+.frame{position:relative;padding:clamp(12px,1.8vw,25px);min-height:calc(100vh - 32px);border:1px solid var(--gold);border-radius:8px;box-shadow:0 0 0 4px #071522,inset 0 0 0 4px #d5b66b22,0 20px 70px #0009;background:transparent}
+.frame:before{content:"";position:absolute;inset:7px;border:1px solid #d5b66b66;pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:0 8px 14px;position:relative;z-index:2}
+.brand{font:600 clamp(17px,2vw,25px) Cinzel,serif;letter-spacing:.09em;color:var(--gold-light);text-transform:uppercase;text-shadow:0 0 15px #d7b76b66}
+.sub{font-size:9px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase}
+.ankh{position:absolute;right:28px;top:56px;font:54px/1 serif;color:var(--gold-light);text-shadow:0 0 12px var(--cyan),0 0 25px #d8b66d;z-index:5;pointer-events:none}
+.book-layout{display:grid;grid-template-columns:minmax(265px,.83fr) 36px minmax(500px,1.52fr);gap:clamp(7px,1vw,14px);align-items:stretch;position:relative;z-index:1}
+.left,.right{min-width:0}
+.left{display:flex;flex-direction:column;gap:9px}
+.left-title{text-align:center;font:600 clamp(12px,1.2vw,16px) Cinzel,serif;line-height:1.55;letter-spacing:.06em;color:var(--gold-light);margin:0 0 4px}
+.weather-strip{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;font-size:10px;color:#d9ece9;padding:5px 2px;border-top:1px solid #c9ab6a66;border-bottom:1px solid #c9ab6a66}
+.wheel-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;position:relative;padding:2px 0}
+.wheel{width:min(100%,300px);height:auto;overflow:visible;filter:drop-shadow(0 0 12px #42e7f088)}
+.wheel .slow-spin{transform-origin:0 0;animation:rotate 100s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.wheel-caption{font:10px Cinzel,serif;letter-spacing:.1em;color:var(--gold-light);margin-top:-2px;text-align:center}
+.nile-wrap{padding:0 2px;margin-top:3px}
+.nile{width:100%;height:auto;display:block;filter:drop-shadow(0 0 7px #62e8ed44)}
+.nile text{fill:#b8c8c4;font:8px Inter,sans-serif;text-anchor:middle}
+.season-heading{text-align:center;font:600 10px Cinzel,serif;letter-spacing:.1em;color:var(--gold-light);margin:2px 0 5px}
+.seasons{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.season{border-top:1px solid #d5b66b99;padding:6px 2px;text-align:center;background:transparent}
+.season b{display:block;color:var(--gold-light);font:600 11px Cinzel,serif}
+.season span{font-size:9px;color:var(--muted)}
+.spine{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:9px;padding:12px 3px;border-left:1px solid #d8b66d88;border-right:1px solid #d8b66d88;background:linear-gradient(90deg,#08182766,#24344255 45%,#08182766);box-shadow:inset 0 0 10px #0008;min-height:100%;z-index:2}
+.ring{display:block;flex:0 0 11px;width:23px;height:11px;min-height:11px;padding:0;border:1.5px solid #e8cf98;border-radius:50%;background:linear-gradient(180deg,#f3e0b488,#7e5d2c44);box-shadow:0 0 3px #d8b66d66,inset 0 0 3px #fff5d4;position:relative}
+.ring:after{content:"";position:absolute;inset:2px 5px;border:1px solid #f8e9c177;border-radius:50%}
+.ring:hover,.ring:focus-visible,.ring.active{border-color:#fff4ce;box-shadow:0 0 0 2px #d8b66d66,0 0 12px var(--cyan);outline:none}
+.right{position:relative;padding:clamp(10px,1.6vw,22px) clamp(10px,1.5vw,20px);border:1px solid #d4b36b99;border-radius:4px;background:transparent;min-height:650px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.month{font:600 clamp(17px,2vw,23px) Cinzel,serif;color:var(--gold-light);text-align:center;letter-spacing:.08em}
+.month-sub{text-align:center;font-size:10px;color:var(--cyan);margin-top:3px}
+.btn{border:1px solid #d8b66d99;border-radius:7px;background:transparent;padding:7px 11px;color:var(--gold-light)}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 10px #52e4e966}
+.toolbar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0}
+.toolbar select,.form-control{border:1px solid #65dce477;background:#061b29;color:#eaf8f8;border-radius:7px;padding:7px}
+.ai-line{text-align:center;color:#b8d5d3;font-size:10px;margin:2px 0 8px}
+.views{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.views button{border:1px solid #61dce466;background:transparent;border-radius:20px;padding:6px 12px;color:#c5e8e8;font-size:10px}
+.views button.active{border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 10px #d8b66d44}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.weekday{text-align:center;color:var(--gold);font-size:9px;padding:6px 0}
+.day{min-height:clamp(47px,5.5vw,72px);border:1px solid #5bdce455;border-radius:6px;background:transparent;padding:5px;position:relative;text-align:left;color:#eaf7f7;overflow:hidden}
+.day:hover,.day.selected{border-color:var(--cyan);box-shadow:inset 0 0 12px #5be3ec18,0 0 8px #5be3ec33}
+.day.today{border-color:var(--gold)}
+.day.out{opacity:.3}.day .num{font-size:12px}.day .eg{display:block;color:var(--gold);font-size:8px;margin-top:4px}
+.day .dot{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--cyan);right:6px;top:7px;box-shadow:0 0 6px var(--cyan)}
+.detail{margin-top:11px;padding:10px 12px;border-top:1px solid #d8b66d77;background:transparent;min-height:104px}
+.detail h3{margin:0 0 4px;font:600 14px Cinzel,serif;color:var(--gold-light)}
+.detail .egypt{color:var(--cyan);font-size:10px;margin-bottom:7px}
+.detail p{margin:4px 0;color:#d9e9e9;font-size:11px}
+.temple-shadow{position:absolute;left:0;right:0;bottom:0;height:65px;pointer-events:none;opacity:.22;background:linear-gradient(0deg,#020812,transparent);clip-path:polygon(0 100%,0 58%,8% 58%,8% 20%,11% 20%,11% 58%,19% 58%,19% 30%,23% 30%,23% 58%,33% 58%,33% 12%,37% 12%,37% 58%,47% 58%,47% 34%,52% 34%,52% 58%,64% 58%,64% 10%,68% 10%,68% 58%,78% 58%,78% 27%,83% 27%,83% 58%,92% 58%,92% 18%,96% 18%,96% 58%,100% 58%,100% 100%)}
+.section-screen{display:none;position:relative;z-index:6;margin-top:10px;padding:14px;border:1px solid var(--gold);border-radius:6px;background:radial-gradient(ellipse at 50% 0%,#142c3c66,transparent 65%);min-height:650px;animation:pageOpen .5s ease both}
+.section-screen.show{display:block}
+@keyframes pageOpen{from{transform:perspective(1000px) rotateY(-12deg);opacity:.2}to{transform:perspective(1000px) rotateY(0);opacity:1}}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.section-head h2{font:600 19px Cinzel,serif;color:var(--gold-light);text-align:center;margin:0;flex:1}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);min-height:570px;gap:0}
+.book-page{padding:18px 17px;border:1px solid #d5b66b88;background:transparent;min-width:0;overflow:auto}
+.book-page.left-page{border-radius:8px 2px 2px 8px}
+.book-page.right-page{border-radius:2px 8px 8px 2px;transform-origin:left center;animation:pageOpen .65s ease both}
+.page-binding{background:radial-gradient(ellipse 18px 5px at 50% 50%,transparent 55%,#f6e5b7 62%,#8a6a2a 78%,transparent 84%) 0 0/100% 48px repeat-y;filter:drop-shadow(0 0 6px #d8b66d66)}
+.book-page h3{font:600 16px Cinzel,serif;color:var(--gold-light);margin:0 0 9px;text-align:center}
+.book-page .intro{font-size:11px;line-height:1.6;color:var(--muted);text-align:center}
+.agenda-list{display:grid;gap:7px;margin:12px 0}
+.agenda-item{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:9px;border:1px solid #c9a96988;background:transparent;border-radius:6px;color:var(--ink)}
+.agenda-item.active{border-color:var(--cyan);box-shadow:0 0 9px #62e8ed44}
+.egypt-icon{font:22px "Noto Sans Egyptian Hieroglyphs",serif;color:var(--gold-light);min-width:27px;text-align:center}
+.agenda-item small{display:block;color:var(--muted);font-size:9px}
+.agenda-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.agenda-form label{display:grid;gap:4px;color:var(--gold-light);font-size:10px}
+.agenda-form input,.agenda-form select,.agenda-form textarea{width:100%;min-width:0;padding:8px;border:1px solid #62dfe477;border-radius:5px;background:transparent;color:#f2fbfb}
+.agenda-form option{background:#071a26}
+.agenda-form textarea{min-height:68px;resize:vertical;grid-column:1/-1}
+.full{grid-column:1/-1}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;grid-column:1/-1}
+.connection-note{font-size:10px;line-height:1.55;color:#b6c8c8;border-top:1px solid #c9a96966;padding-top:9px;margin-top:10px}
+.icon-library{display:flex;gap:6px;flex-wrap:wrap}
+.icon-choice{min-width:34px;height:34px;border:1px solid #c9a96977;border-radius:5px;background:transparent;color:var(--gold-light);font:20px "Noto Sans Egyptian Hieroglyphs",serif}
+.icon-choice[aria-pressed=true]{border-color:var(--cyan);box-shadow:0 0 9px #62e8ed55}
+.event-list{display:grid;gap:6px;margin-top:12px}
+.event-entry{padding:8px;border-bottom:1px solid #c9a96955;font-size:11px}
+.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info-card{padding:14px;border:1px solid #c9a96977;background:transparent;border-radius:6px}
+.info-card h3{font:600 13px Cinzel,serif;color:var(--gold-light);margin:0 0 7px}
+.info-card p{font-size:11px;line-height:1.6;color:#d4e4e1;margin:4px 0}
+.weather-result{margin-top:14px}
+@media(max-width:1050px){.book-layout{grid-template-columns:minmax(230px,.8fr) 30px minmax(0,1.2fr)}.right{min-height:600px}.docs-title{font-size:9px}}
+@media(max-width:760px){.shell{padding:6px}.frame{padding:10px}.top{align-items:flex-start;flex-direction:column;margin:0 4px 10px}.book-layout{grid-template-columns:1fr;gap:8px}.left{display:none}.right{grid-column:1;grid-row:1;min-height:570px;padding:9px}.spine{grid-column:1;grid-row:2;min-height:34px;flex-direction:row;flex-wrap:nowrap;padding:9px 6px;gap:14px;border:1px solid #d8b66d88}.ring{width:23px}.ankh{right:12px;top:42px;font-size:40px}.section-screen{padding:9px;min-height:0}.spread{grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);min-height:0}.book-page{padding:10px 8px}.book-page h3{font-size:13px}.agenda-form{grid-template-columns:1fr}.agenda-form textarea,.full,.form-actions{grid-column:1}.agenda-form label{font-size:9px}.agenda-form input,.agenda-form select,.agenda-form textarea{padding:7px;font-size:11px}}
+@media(max-width:520px){.brand{font-size:16px}.sub{font-size:8px}.book-layout{grid-template-columns:1fr;gap:8px}.spine{gap:10px}.ring{width:21px;height:10px;min-height:10px;flex-basis:10px}.left-title{font-size:13px}.wheel{width:min(100%,300px)}.wheel-caption{font-size:8px}.weather-strip{font-size:8px}.right{padding:7px;min-height:520px}.month{font-size:14px}.btn{padding:5px 7px;font-size:10px}.views button{padding:5px 7px;font-size:9px}.calendar-grid{gap:2px}.weekday{font-size:8px}.day{min-height:43px;padding:3px}.day .num{font-size:10px}.day .eg{font-size:7px}.detail{padding:7px 4px}.detail h3{font-size:11px}.detail p{font-size:9px}spread{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr)}.book-page{padding:8px 5px}.agenda-form input,.agenda-form select{font-size:9px}.agenda-item{padding:6px;font-size:9px}.egypt-icon{font-size:17px;min-width:20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Reprise propre : lisibilité, transparence et finition dorée */
+:root{--gold:#b99552;--gold-light:#ead5a6;--line:rgba(185,149,82,.78)}
+html,body{font-size:16px}
+.frame{border:1.5px solid #b99552;box-shadow:0 0 0 3px #071522,inset 0 0 0 3px rgba(185,149,82,.24),0 20px 70px #0009;background:transparent}
+.frame:before{inset:7px;border:1px solid rgba(234,213,166,.62)}
+.frame:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:8px;background:
+linear-gradient(#ead5a6,#ead5a6) left 0 top 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 top 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 top 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 top 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 bottom 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 bottom 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/2px 54px no-repeat;
+filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
+.ankh{right:22px;top:24px;font:64px/1 serif;color:#ead5a6;text-shadow:0 0 9px #f4dfb4,0 0 20px rgba(77,240,255,.55),0 0 28px rgba(185,149,82,.85);animation:floatAnkh 3s ease-in-out infinite alternate;transform-origin:center}
+@keyframes floatAnkh{0%{transform:rotate(15deg) translateY(0)}100%{transform:rotate(18deg) translateY(-8px)}}
+.book-layout{grid-template-columns:minmax(265px,.83fr) 36px minmax(500px,1.52fr)!important}
+.spine{background:transparent;box-shadow:none;border-left:1px solid rgba(185,149,82,.62);border-right:1px solid rgba(185,149,82,.62)}
+.ring{border-color:#d6b879;background:linear-gradient(180deg,rgba(234,213,166,.34),rgba(115,82,35,.18));box-shadow:0 0 5px rgba(185,149,82,.45),inset 0 0 3px rgba(255,244,206,.65)}
+.ring:after{border-color:rgba(255,238,197,.8)}
+.right,.section-screen,.book-page,.info-card,.agenda-item,.day,.detail,.season,.spine{background-color:transparent}
+.section-screen{background:transparent;border-color:rgba(185,149,82,.78)}
+.wheel{filter:drop-shadow(0 0 18px rgba(38,215,255,.85)) drop-shadow(0 0 38px rgba(38,215,255,.45))}
+.spin{transform-origin:0 0;animation:sp 90s linear infinite}
+.spin2{transform-origin:0 0;animation:sp 60s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sub{font-size:11px}
+.weather-strip{font-size:12px}
+.wheel-caption{font-size:11px;margin-top:5px}
+.season-heading{font-size:12px}
+.season b{font-size:13px}
+.season span{font-size:11px}
+.btn,.toolbar select,.form-control{font-size:13px}
+.views button{font-size:12px}
+.weekday{font-size:11px}
+.day .num{font-size:14px}
+.day .eg{font-size:10px}
+.detail h3{font-size:16px}
+.detail p{font-size:13px}
+.month-sub,.ai-line{font-size:12px}
+.book-page .intro{font-size:14px;line-height:1.65}
+.book-page h3{font-size:18px}
+.agenda-form{gap:13px;margin-top:14px}
+.agenda-form label{font-size:13px;gap:6px}
+.agenda-form input,.agenda-form select,.agenda-form textarea{font-size:14px;padding:10px}
+.agenda-form textarea{min-height:88px}
+.icon-field{padding-top:7px}
+.icon-field>label{margin-bottom:5px}
+.icon-library{margin-top:9px;gap:9px}
+.icon-choice{min-width:42px;height:42px;font-size:25px}
+.agenda-item{font-size:14px;padding:11px}
+.agenda-item small{font-size:12px}
+.egypt-icon{font-size:25px;min-width:32px}
+.connection-note{font-size:12px;line-height:1.65}
+.event-entry{font-size:13px}
+.info-card h3{font-size:16px}
+.info-card p{font-size:14px;line-height:1.65}
+.info-card{padding:17px}
+@media(max-width:1050px){.book-layout{grid-template-columns:minmax(230px,.8fr) 30px minmax(0,1.2fr)!important}}
+@media(max-width:760px){
+ .book-layout{grid-template-columns:1fr!important}
+ .left{display:none}
+ .right{grid-column:1;grid-row:1}
+ .spine{grid-column:1;grid-row:2;min-height:38px;flex-direction:row;flex-wrap:nowrap;justify-content:space-evenly;padding:9px 6px;gap:8px;border:1px solid rgba(185,149,82,.65)}
+ .ring{width:23px;height:11px;min-height:11px;flex:0 0 11px}
+ .ankh{right:12px;top:12px;font-size:46px}
+ .section-screen{padding:12px}
+ .spread{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr)}
+ .book-page{padding:12px 10px}
+ .book-page .intro{font-size:13px}
+ .agenda-form{grid-template-columns:1fr}
+ .agenda-form textarea,.full,.form-actions{grid-column:1}
+ .agenda-form label{font-size:13px}
+ .agenda-form input,.agenda-form select,.agenda-form textarea{font-size:14px;padding:9px}
+}
+@media(max-width:520px){
+ .brand{font-size:16px}
+ .sub{font-size:10px}
+ .book-layout{grid-template-columns:1fr!important;gap:8px}
+ .spine{gap:6px}
+ .ring{width:20px;height:10px;min-height:10px;flex-basis:10px}
+ .right{padding:9px;min-height:520px}
+ .month{font-size:16px}
+ .btn{padding:7px 9px;font-size:12px}
+ .views button{padding:6px 8px;font-size:11px}
+ .weekday{font-size:10px}
+ .day{min-height:44px}
+ .day .num{font-size:12px}
+ .day .eg{font-size:9px}
+ .detail h3{font-size:13px}
+ .detail p{font-size:11px}
+ .spread{grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr)}
+ .book-page{padding:9px 6px}
+ .book-page h3{font-size:15px}
+ .book-page .intro{font-size:12px}
+ .agenda-form label{font-size:12px}
+ .agenda-form input,.agenda-form select,.agenda-form textarea{font-size:13px}
+ .agenda-item{font-size:12px}
+ .agenda-item small{font-size:11px}
+ .info-card h3{font-size:14px}
+ .info-card p{font-size:12px}
+}
+
+
+/* Transparence réelle des panneaux intérieurs */
+.frame,.book-layout,.left,.right,.section-screen,.book-page,.left-page,.right-page,
+.wheel-panel,.nile-wrap,.seasons,.season,.detail,.info-card,.agenda-item,.day,
+.calendar-grid,.spread,.section-head,.agenda-form,.weather-result,.toolbar,.nav,.views,
+.month,.month-sub,.ai-line,.weather-strip,.season-heading,.wheel-caption{
+ background:transparent!important;background-color:transparent!important;
+}
+.frame:before,.frame:after,.right:before,.right:after,.left:before,.left:after,
+.book-page:before,.book-page:after,.info-card:before,.info-card:after{background:transparent!important}
+#calendarGrid .day{background:transparent!important}
+#calendarGrid .day.selected,#calendarGrid .day.today{background:rgba(185,149,82,.10)!important}
+.info-card,.detail,.agenda-item,.book-page,.right,.section-screen{box-shadow:none!important}
+
+/* Surfaces réellement transparentes : aucun voile opaque au-dessus du fond */
+.frame,.book-layout,.left,.right,.section-screen,.book-page,.left-page,.right-page,.wheel-panel,.nile-wrap,.seasons,.season,.detail,.info-card,.agenda-item,.day,.calendar-grid,.spread,.section-head,.agenda-form,.weather-result,.toolbar,.nav,.views,.month,.month-sub,.ai-line,.weather-strip,.season-heading,.wheel-caption,.left>*,.right>*{background:transparent!important;background-color:transparent!important;backdrop-filter:none!important}
+.frame:before,.frame:after,.left:before,.left:after,.right:before,.right:after,.book-page:before,.book-page:after,.info-card:before,.info-card:after{background:transparent!important;opacity:0!important}
+#calendarGrid .day{background:transparent!important}
+#calendarGrid .day.selected,#calendarGrid .day.today{background:rgba(185,149,82,.12)!important}
+
+.frame:before{background:transparent!important;opacity:1!important;border:1px solid rgba(234,213,166,.62)!important}
+.frame:after{opacity:1!important;background:
+linear-gradient(#ead5a6,#ead5a6) left 0 top 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 top 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 top 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 top 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 bottom 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) left 0 bottom 0/2px 54px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/54px 2px no-repeat,
+linear-gradient(#ead5a6,#ead5a6) right 0 bottom 0/2px 54px no-repeat!important;
+filter:drop-shadow(0 0 4px rgba(185,149,82,.55))}
+
+
+/* Logo central entre les deux intitulés de l’en-tête */
+.top{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center!important;gap:clamp(12px,2.4vw,34px)!important}
+.top-left{min-width:0}
+.top-right{text-align:right;justify-self:end;max-width:290px;line-height:1.6}
+.top-logo{display:block;width:clamp(58px,7vw,88px);height:clamp(58px,7vw,88px);object-fit:contain;object-position:center;justify-self:center;background:transparent}
+@media(max-width:760px){
+ .top{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px!important;align-items:center!important}
+ .top-logo{grid-column:2;grid-row:1;width:62px;height:62px}
+ .top-left{grid-column:1;grid-row:1}
+ .top-right{grid-column:1/-1;grid-row:2;justify-self:center;text-align:center;max-width:none}
+}
+@media(max-width:420px){.top-logo{width:52px;height:52px}.top .brand{font-size:14px;letter-spacing:.045em}.top .sub{font-size:9px}}
+
+</style>
+</head>
+<body>
+<main class="shell"><div class="frame">
+<header class="top"><div class="top-left"><div class="brand">Calendrier égyptien & intentions</div><div class="sub">Cycles · temps · saisons · repères célestes</div></div><img class="top-logo" src="https://raw.githubusercontent.com/cftcmafsas-ai/Univers-Calendrier/main/Logo%20R%20dore%CC%81%20transparent.PNG" alt="Logo R doré"><div class="top-right sub">Carnet de dates · calendrier égyptien ancien</div></header>
+<div class="ankh" aria-hidden="true">☥</div>
+<div class="book-layout" id="bookLayout">
+<aside class="left">
+<h1 class="left-title">CALENDRIER ÉGYPTIEN<br>& INTENTIONS SPIRITUELLES</h1>
+<div class="weather-strip"><span id="weatherSummary">Météo à renseigner</span><span>✦</span><span>Crue du Nil · saisons</span></div>
+<section class="wheel-panel">
+<svg class="wheel" id="decanWheel" viewBox="-110 -110 220 220" role="img" aria-label="Roue des 36 décans autour de l’œil d’Horus">
+  <defs><filter id="wheelGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <circle r="106" fill="none" stroke="#4df0ff" stroke-width="1.4"/>
+  <g id="wheelSectors" fill="none" stroke="#f2c879" stroke-width="1.7" opacity="1"></g>
+  <circle r="78" fill="none" stroke="#4df0ff" stroke-width="1.4"/>
+  <g class="spin" id="zodiac" fill="#e0b873" font-size="12" text-anchor="middle"></g>
+  <g class="spin2" fill="none" stroke="#4df0ff" stroke-width=".8" opacity=".9"><circle r="54" stroke-dasharray="2 5"/><path d="M0 -46L40 23H-40Z" stroke="#4df0ff"/><path d="M0 46L40 -23H-40Z" stroke="#e0b873"/></g>
+  <g filter="url(#wheelGlow)" fill="none" stroke="#fce8b2" stroke-width="2"><path d="M-22 0Q0 -17 22 0Q0 17 -22 0Z"/><path d="M-26 -10Q0 -26 26 -10" stroke-width="1.4"/><path d="M-5 12Q-6 24 -16 27M5 12Q10 22 20 22" stroke-width="1.4"/><circle r="6.5" fill="#26d7ff" stroke="none"/></g>
+  </svg>
+<div class="wheel-caption">ROUE CÉLESTE · 36 DÉCANS · ŒIL D’HORUS</div>
+</section>
+<div class="nile-wrap"><svg class="nile" id="nileCurve" viewBox="0 0 300 110" role="img" aria-label="Courbe du niveau relatif du Nil au fil des mois"></svg></div>
+<div><div class="season-heading">LES TROIS SAISONS</div><div class="seasons"><div class="season"><b>AKHET</b><span>Inondation</span></div><div class="season"><b>PERET</b><span>Émergence</span></div><div class="season"><b>SHEMU</b><span>Récolte</span></div></div></div>
+</aside>
+<nav class="spine" id="bookSpine" aria-label="Reliure du livre, cinq rubriques">
+<button class="ring" data-section="0" aria-label="Calendrier" title="Calendrier"></button>
+<button class="ring" data-section="1" aria-label="Rituels et saisons" title="Rituels et saisons"></button>
+<button class="ring" data-section="2" aria-label="Météo" title="Météo"></button>
+<button class="ring" data-section="3" aria-label="Pratiques" title="Pratiques"></button>
+<button class="ring" data-section="4" aria-label="Paramètres" title="Paramètres"></button>
+</nav>
+<section class="right" id="calendarPanel">
+<div class="nav"><button class="btn" id="prev" aria-label="Période précédente">‹</button><div><div class="month" id="monthTitle"></div><div class="month-sub" id="monthSub"></div></div><button class="btn" id="next" aria-label="Période suivante">›</button></div>
+<div class="toolbar"><button class="btn" id="today">Aujourd’hui</button><label class="sub" for="calendarSystem">Calendrier</label><select id="calendarSystem"><option value="egyptian" selected>Égyptien ancien</option><option value="gregorian">Grégorien</option></select><button class="btn" id="weatherQuick">☼ Météo</button></div>
+<div class="ai-line">✧ Repères du jour · intentions et décans</div>
+<div class="views" id="views"><button data-view="day">Jour</button><button data-view="week">Semaine</button><button data-view="month" class="active">Mois</button><button data-view="year">Année</button></div>
+<div class="calendar-grid" id="calendarGrid"></div>
+<div class="detail" id="detail"></div>
+<div class="temple-shadow" aria-hidden="true"></div>
+</section>
+</div>
+<section class="section-screen" id="sectionScreen" aria-live="polite">
+<div class="section-head"><button class="btn" id="sectionBack">← Retour au livre</button><h2 id="sectionTitle"></h2><span style="width:92px"></span></div>
+<div id="sectionContent"></div>
+</section>
+</div></main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+import {publish,subscribe} from '/assets/univers-sync.js';
+const supabase=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+var currentUser=null,centralContacts=[],waitingForInitialSession=true,sessionTransferPending=false;
+var $=function(s){return document.querySelector(s)};
+var months=['Thot','Paopi','Hathor','Koiak','Tybi','Mechir','Phamenoth','Pharmouthi','Pachon','Payni','Epiphi','Mesore'];
+var gregNames=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var weekdays=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+var NL=[20,12,8,6,8,14,40,80,100,85,55,35],ML='JFMAMJJASOND';
+var now=new Date();now.setHours(12,0,0,0);
+var cursor=new Date(now),selected=new Date(now),view='month',system='egyptian';
+var agendas=[],activeAgendaId=null,selectedIcon='𓋹',weatherCity=null;
+var pad=function(n){return String(n).padStart(2,'0')};
+async function obtainCalendarSession(){var result=await supabase.auth.getSession(),session=result.data&&result.data.session;if(session)return session;var ready=await new Promise(function(resolve){var done=false,off=subscribe('SESSION_READY',function(){if(done)return;done=true;off();resolve(true)});publish('SESSION_REQUEST',{app:'univers-calendrier'});setTimeout(function(){if(!done){done=true;off();resolve(false)}},2500)});if(!ready)return null;var current=await supabase.auth.getSession();return current.data&&current.data.session||null;}
+async function loadCentralContacts(){if(!currentUser)return;var result=await supabase.from('central_contacts').select('id,display_name,company').eq('owner_id',currentUser.id).is('archived_at',null).order('display_name',{ascending:true}).limit(2000);if(result.error)throw result.error;centralContacts=result.data||[];var select=$('#agendaContacts');if(select){var selected=Array.from(select.selectedOptions).map(function(o){return o.value});select.innerHTML=centralContacts.map(function(c){return '<option value="'+c.id+'">'+escapeHtml(c.display_name)+(c.company?' · '+escapeHtml(c.company):'')+'</option>'}).join('');Array.from(select.options).forEach(function(o){o.selected=selected.includes(o.value)});}}
+async function loadCentralAgendas(){if(!currentUser)return;var result=await supabase.from('app_records').select('id,record_key,payload,updated_at').eq('owner_id',currentUser.id).eq('app_slug','univers-calendrier').eq('module_key','agenda').order('updated_at',{ascending:true});if(result.error)throw result.error;agendas=(result.data||[]).map(function(row){return Object.assign({},row.payload||{},{_recordId:row.id})}).filter(function(a){return a.id&&Array.isArray(a.events)});renderCalendar();if($('#agendaList'))renderAgendaList();}
+async function saveCentralAgenda(agenda){if(!currentUser)throw new Error('La session centrale Univers est absente.');var found=await supabase.from('app_records').select('id').eq('owner_id',currentUser.id).eq('app_slug','univers-calendrier').eq('module_key','agenda').eq('record_key',String(agenda.id)).maybeSingle();if(found.error)throw found.error;var payload={id:agenda.id,name:agenda.name,category:agenda.category,description:agenda.description,icon:agenda.icon,events:agenda.events};if(found.data){var updated=await supabase.from('app_records').update({payload:payload}).eq('owner_id',currentUser.id).eq('id',found.data.id);if(updated.error)throw updated.error;}else{var inserted=await supabase.from('app_records').insert({owner_id:currentUser.id,app_slug:'univers-calendrier',module_key:'agenda',record_key:String(agenda.id),payload:payload});if(inserted.error)throw inserted.error;}}
+async function initializeCalendarSync(){try{var session=await obtainCalendarSession();waitingForInitialSession=false;if(!session||!session.user){if(!currentUser){$('#monthSub').textContent='Ouvrez Univers pour retrouver votre session centrale.';return;}}else currentUser=session.user;await Promise.all([loadCentralContacts(),loadCentralAgendas()]);supabase.auth.onAuthStateChange(function(event,session){if(session)publish('SESSION_RESPONSE',{access_token:session.access_token,refresh_token:session.refresh_token,app:'univers-calendrier'});});}catch(error){waitingForInitialSession=false;console.error(error);$('#monthSub').textContent='Synchronisation Univers indisponible : '+error.message;}}
+subscribe('CONTACT_CHANGED',function(){loadCentralContacts().catch(console.error);});subscribe('CALENDAR_CHANGED',function(){loadCentralAgendas().catch(console.error);});subscribe('SESSION_RESPONSE',async function(payload){if(currentUser||sessionTransferPending||!payload.access_token||!payload.refresh_token)return;sessionTransferPending=true;try{var r=await supabase.auth.setSession({access_token:payload.access_token,refresh_token:payload.refresh_token});if(!r.error&&r.data.session){currentUser=r.data.session.user;publish('SESSION_READY',{});if(!waitingForInitialSession)await Promise.all([loadCentralContacts(),loadCentralAgendas()]);}}catch(error){console.error(error);}finally{sessionTransferPending=false;}});subscribe('SESSION_SIGNOUT',function(){supabase.auth.signOut({scope:'local'});currentUser=null;agendas=[];centralContacts=[];renderCalendar();});
+var key=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+function egyptDate(d){var y=d.getFullYear(),start=new Date(y,8,11),n=Math.floor((d-start)/86400000);if(n<0)n+=365;var m=Math.floor(n/30),day=n%30+1;return m<12?day+' '+months[m]+' · repère indicatif':'Jour épagomène '+(n-360+1)+' · repère indicatif'}
+function egyptParts(d){var y=d.getFullYear(),start=new Date(y,8,11);if(d<start){y--;start=new Date(y,8,11)}var n=Math.floor((d-start)/86400000);if(n<0)n=0;if(n>364)n=364;return{year:y,day:n<360?n%30+1:n-359,month:n<360?Math.floor(n/30):12,dayOfYear:n,start:start}}function egyptMonthStart(year,month){var d=new Date(year,8,11);d.setDate(d.getDate()+month*30);return d}function egyptMonthLabel(p){return p.month<12?months[p.month]+' '+p.year:'Jours épagomènes '+p.year}
+function makeSvgPoint(r,a){return (r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}
+(function(){var z="";"♈♉♊♋♌♍♎♏♐♑♒♓".split("").forEach(function(g,i){var a=(i*30+15-90)*Math.PI/180;z+='<text x="'+(66*Math.cos(a)).toFixed(1)+'" y="'+(66*Math.sin(a)+4).toFixed(1)+'" transform="rotate('+(i*30+15)+' '+(66*Math.cos(a)).toFixed(1)+' '+(66*Math.sin(a)+4).toFixed(1)+')">'+g+"\uFE0E</text>"});$("#zodiac").innerHTML=z})();
+function drawWheel(act){var h="",r1=84,r2=100;for(var i=0;i<36;i++){var a0=(-90+i*10)*Math.PI/180+.012,a1=(-90+i*10+10)*Math.PI/180-.012,P=function(r,a){return(r*Math.cos(a)).toFixed(1)+" "+(r*Math.sin(a)).toFixed(1)};h+='<path d="M'+P(r1,a0)+"A"+r1+" "+r1+" 0 0 1 "+P(r1,a1)+"L"+P(r2,a1)+"A"+r2+" "+r2+" 0 0 0 "+P(r2,a0)+'Z" fill="none" stroke="#f2c879" stroke-width="1.7" stroke-linejoin="round"'+(i==act?' filter="url(#wheelGlow)"':"")+"/>"}$("#wheelSectors").innerHTML=h}
+function drawNile(mo){if(typeof mo!=="number")mo=selected.getMonth();var p=[],i;for(i=0;i<12;i++)p.push([22+i*24.5,92-NL[i]*.72]);var d="M"+p.map(function(q){return q[0]+" "+q[1]}).join("L");var s='<defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4df0ff" stop-opacity=".45"/><stop offset="1" stop-color="#4df0ff" stop-opacity="0"/></linearGradient></defs><path d="'+d+'L'+p[11][0]+' 92L22 92Z" fill="url(#ng)"/><path d="'+d+'" fill="none" stroke="#e0b873" stroke-width="2" stroke-linejoin="round"/><path d="M14 92H290" stroke="#8fa6c4" opacity=".4"/>';for(i=0;i<12;i++)s+='<text x="'+p[i][0]+'" y="104">'+ML[i]+"</text>";s+='<circle cx="'+p[mo][0]+'" cy="'+p[mo][1]+'" r="5" fill="#4df0ff"><animate attributeName="r" values="4;7;4" dur="2s" repeatCount="indefinite"/></circle><text x="14" y="16" style="text-anchor:start">Crue</text><text x="290" y="88" style="text-anchor:end">Étiage</text>';$("#nileCurve").innerHTML=s}
+function monthStart(d){return new Date(d.getFullYear(),d.getMonth(),1)}
+function changeMonth(n){if(system==='egyptian'){var p=egyptParts(cursor),baseMonth=Math.min(p.month,11),total=p.year*12+baseMonth+n,yy=Math.floor(total/12),mm=((total%12)+12)%12;cursor=egyptMonthStart(yy,mm);selected=new Date(cursor)}else{cursor.setMonth(cursor.getMonth()+n);selected=new Date(cursor)}renderCalendar()}
+function renderCalendar(){var grid=$('#calendarGrid');grid.innerHTML='';grid.style.gridTemplateColumns='repeat(7,minmax(0,1fr))';$('#views').querySelectorAll('button').forEach(function(b){b.classList.toggle('active',b.dataset.view===view)});if(system==='egyptian'){var ep=egyptParts(cursor),month=ep.month,year=ep.year,monthStartDate=egyptMonthStart(year,Math.min(month,11)),days=month===12?5:30;$('#monthTitle').textContent=egyptMonthLabel(ep);$('#monthSub').textContent='Calendrier égyptien ancien · '+(month===12?'5 jours épagomènes':'30 jours · 12 mois')+' · repère civil indicatif';if(view==='year'){grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';for(var ym=0;ym<13;ym++){(function(mm){var b=document.createElement('button');b.className='day';b.innerHTML='<span class="num">'+(mm===12?'Jours épagomènes':months[mm])+'</span><span class="eg">'+(mm===12?'5 jours':'30 jours')+'</span>';b.onclick=function(){cursor=mm===12?egyptMonthStart(year,11):egyptMonthStart(year,mm);selected=new Date(cursor);view='month';renderCalendar()};grid.appendChild(b)})(ym)}$('#detail').innerHTML='';drawNile(ep.month===12?11:ep.month);return}weekdays.forEach(function(w){var el=document.createElement('div');el.className='weekday';el.textContent=w;grid.appendChild(el)});var start=month===12?new Date(egyptMonthStart(year,11).getTime()+360*86400000):new Date(monthStartDate),offset=month===12?0:((start.getDay()+6)%7);if(month!==12)start.setDate(start.getDate()-offset);var count=view==='week'?7:view==='day'?1:(month===12?5:Math.ceil((days+offset)/7)*7);if(view==='day')start=new Date(selected);else if(view==='week'){start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7))}for(var i=0;i<count;i++){var d=new Date(start);d.setDate(start.getDate()+i);var parts=egyptParts(d),inMonth=parts.year===year&&parts.month===month;if(view==='month'&&!inMonth&&month!==12){}else if(view==='month'&&month===12&&parts.month!==12)continue;var dayNumber=parts.day;var b=document.createElement('button');b.className='day'+(!inMonth?' out':'')+(key(d)===key(selected)?' selected':'')+(key(d)===key(now)?' today':'');b.innerHTML='<span class="num">'+dayNumber+'</span><span class="eg">'+(parts.month===12?'Épagomène':months[parts.month])+'</span>'+(agendas.some(function(a){return a.events.some(function(e){return e.date===key(d)})})?'<i class="dot"></i>':'');b.onclick=function(){selected=new Date(d);cursor=new Date(d);renderCalendar()};grid.appendChild(b)}var ev=[];agendas.forEach(function(a){a.events.forEach(function(e){if(e.date===key(selected))ev.push(e)})});$('#detail').innerHTML='<h3>'+selected.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</h3><div class="egypt">'+egyptDate(selected)+'</div><p>'+(ev.length?ev.map(function(e){return e.icon+' '+e.title}).join(' · '):'Aucun événement pour cette date dans cette session.')+'</p><p>Phase lunaire et intentions : à compléter avec les repères du jour.</p>';drawNile(month===12?11:month);return}var first=monthStart(cursor);var start=new Date(first);start.setDate(first.getDate()-((first.getDay()+6)%7));$('#monthTitle').textContent=gregNames[cursor.getMonth()]+' '+cursor.getFullYear();$('#monthSub').textContent=egyptDate(cursor);if(view==='year'){$('#monthTitle').textContent=cursor.getFullYear();$('#monthSub').textContent='Vue annuelle';grid.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';for(var m=0;m<12;m++){(function(mm){var b=document.createElement('button');b.className='day';b.innerHTML='<span class="num">'+gregNames[mm]+'</span><span class="eg">'+cursor.getFullYear()+'</span>';b.onclick=function(){cursor.setMonth(mm);view='month';renderCalendar()};grid.appendChild(b)})(m)}$('#detail').innerHTML='';return}weekdays.forEach(function(w){var el=document.createElement('div');el.className='weekday';el.textContent=w;grid.appendChild(el)});var count=view==='week'?7:view==='day'?1:42;if(view==='day')start=new Date(selected);else if(view==='week'){start=new Date(selected);start.setDate(start.getDate()-((start.getDay()+6)%7))}for(let i=0;i<count;i++){let d=new Date(start);d.setDate(start.getDate()+i);var b=document.createElement('button');b.className='day'+(d.getMonth()!==cursor.getMonth()?' out':'')+(key(d)===key(selected)?' selected':'')+(key(d)===key(now)?' today':'');b.innerHTML='<span class="num">'+d.getDate()+'</span><span class="eg">'+egyptDate(d).split(' · ')[0]+'</span>'+(agendas.some(function(a){return a.events.some(function(e){return e.date===key(d)})})?'<i class="dot"></i>':'');b.onclick=function(){selected=new Date(d);if(view==='month'&&d.getMonth()!==cursor.getMonth())cursor=new Date(d);renderCalendar()};grid.appendChild(b)}var ev=[];agendas.forEach(function(a){a.events.forEach(function(e){if(e.date===key(selected))ev.push(e)})});$('#detail').innerHTML='<h3>'+selected.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</h3><div class="egypt">'+egyptDate(selected)+'</div><p>'+(ev.length?ev.map(function(e){return e.icon+' '+e.title}).join(' · '):'Aucun événement pour cette date dans cette session.')+'</p><p>Phase lunaire et intentions : à compléter avec les repères du jour.</p>';drawNile(selected.getMonth())}
+function openSection(i){var names=['Calendrier','Rituels et saisons','Météo','Pratiques','Paramètres'];$('#bookLayout').style.display='none';$('#sectionScreen').classList.add('show');$('#sectionTitle').textContent=names[i];$('#sectionContent').innerHTML=sectionHtml(i);if(i===0)wireAgenda();if(i===2)wireWeather();if(i===4)wireSettings()}
+function closeSection(){$('#sectionScreen').classList.remove('show');$('#bookLayout').style.display='grid';$('#sectionContent').innerHTML=''}
+$('#bookSpine').addEventListener('click',function(e){var b=e.target.closest('[data-section]');if(!b)return;$('#bookSpine').querySelectorAll('.ring').forEach(function(x){x.classList.toggle('active',x===b)});openSection(Number(b.dataset.section))});
+$('#sectionBack').onclick=closeSection;
+function sectionHtml(i){if(i===0)return '<div class="spread"><section class="book-page left-page"><h3>MES AGENDAS</h3><p class="intro">Vos carnets et leurs événements, organisés par catégories et symboles égyptiens.</p><button class="btn" id="newAgenda">＋ Créer un agenda</button><div class="agenda-list" id="agendaList"></div><h3>ÉVÉNEMENTS DE LA DATE</h3><div id="dayEvents" class="event-list"></div><p class="connection-note">Les agendas et rendez-vous sont enregistrés dans le stockage central de Univers et peuvent être associés aux contacts centraux.</p></section><div class="page-binding" aria-hidden="true"></div><section class="book-page right-page"><h3 id="agendaFormTitle">NOUVEL AGENDA / ÉVÉNEMENT</h3><p class="intro">Choisissez une catégorie, un symbole, puis renseignez les détails de votre rendez-vous.</p><form class="agenda-form" id="agendaForm"><label class="full">Catégorie<input name="category" id="agendaCategory" list="categorySuggestions" placeholder="Saisir une catégorie…" autocomplete="off"><datalist id="categorySuggestions"><option>Personnel</option><option>Professionnel</option><option>Anniversaire</option><option>Médecin</option><option>Dentiste</option><option>Enfants / école</option><option>Rendez-vous école</option><option>Réunion</option><option>Voyage</option><option>Rituel</option><option>Rappel</option><option>Échéance</option></datalist></label><div class="full icon-field"><label>Symbole égyptien</label><div class="icon-library" id="iconLibrary"><button type="button" class="icon-choice" data-icon="𓋹" aria-pressed="true">𓋹</button><button type="button" class="icon-choice" data-icon="𓂀" aria-pressed="false">𓂀</button><button type="button" class="icon-choice" data-icon="𓆣" aria-pressed="false">𓆣</button><button type="button" class="icon-choice" data-icon="𓇳" aria-pressed="false">𓇳</button><button type="button" class="icon-choice" data-icon="𓆸" aria-pressed="false">𓆸</button><button type="button" class="icon-choice" data-icon="𓆄" aria-pressed="false">𓆄</button><button type="button" class="icon-choice" data-icon="𓇋" aria-pressed="false">𓇋</button><button type="button" class="icon-choice" data-icon="𓊹" aria-pressed="false">𓊹</button></div></div><label class="full">Titre de l’agenda<input name="agendaName" id="agendaName" list="agendaSuggestions" placeholder="Ex. Agenda familial" required><datalist id="agendaSuggestions"><option>Agenda personnel</option><option>Agenda professionnel</option><option>Famille</option><option>Anniversaires</option><option>Santé</option><option>École</option><option>Voyages</option><option>Rituels</option></datalist></label><label class="full">Informations complémentaires<textarea name="description" id="agendaTitle" placeholder="Ajoutez ici les informations, précisions ou éléments utiles à cet agenda…"></textarea></label><label>Date<input name="date" id="agendaDate" type="date" required></label><label>Priorité<select name="priority"><option>Normale</option><option>Importante</option><option>Urgente</option></select></label><label>Début<input name="start" type="time"></label><label>Fin<input name="end" type="time"></label><label class="full">Lieu<input name="place" placeholder="Adresse ou lieu du rendez-vous"></label><label>Répétition<select name="repeat"><option value="none">Aucune</option><option value="daily">Chaque jour</option><option value="weekly">Chaque semaine</option><option value="monthly">Chaque mois</option><option value="yearly">Chaque année</option></select></label><label>Rappels<select name="reminder" multiple size="3"><option value="5">5 minutes avant</option><option value="15">15 minutes avant</option><option value="30">30 minutes avant</option><option value="60">1 heure avant</option><option value="1440">1 jour avant</option></select></label><label class="full">Contacts associés<select id="agendaContacts" multiple size="4" aria-label="Contacts associés à ce rendez-vous"></select><small>Les contacts sont chargés depuis l’annuaire central de Univers.</small></label><label class="full">Autres participants<input name="participants" placeholder="Autres participants éventuels"></label><label class="full">Notes et description<textarea name="notes" placeholder="Détails, intention, informations utiles…"></textarea></label><label class="full">Documents à joindre<input name="attachments" type="file" multiple></label><div class="form-actions"><button type="reset" class="btn">Effacer</button><button type="submit" class="btn">Enregistrer dans Univers</button></div></form><p class="connection-note">Chaque modification est enregistrée dans Univers. Les contacts associés restent enregistrés dans le socle central de Univers.</p></section></div>';
+if(i===1)return '<div class="section-grid"><article class="info-card"><h3>Rituels</h3><p>Préparer les rituels et les relier aux dates du calendrier.</p></article><article class="info-card"><h3>Les trois saisons</h3><p>Akhet · Inondation, Peret · Émergence, Shemu · Récolte.</p></article><article class="info-card"><h3>Repères célestes</h3><p>Décans, cycles lunaires et repères de Sopdet / Sirius, présentés séparément des saisons agricoles.</p></article></div>';
+if(i===2)return '<div class="section-grid"><article class="info-card" style="grid-column:1/-1"><h3>Météo et localisation</h3><p>Entrez au moins deux lettres pour rechercher une ville. Sélectionnez le résultat exact afin d’obtenir les conditions actuelles et la prévision.</p><div class="formline"><input class="form-control" id="weatherCity" placeholder="Ville, code postal ou commune" autocomplete="off"><button class="btn" id="weatherSearch">Rechercher</button></div><div id="weatherResult" class="weather-result" aria-live="polite"></div></article></div>';
+if(i===3)return '<div class="section-grid"><article class="info-card"><h3>Méditation</h3><p>Préparer une séance et noter les observations associées.</p></article><article class="info-card"><h3>Respiration et recentrage</h3><p>Un espace pour organiser les exercices et les moments de recentrage.</p></article><article class="info-card"><h3>Journal de pratique</h3><p>Noter les pratiques réalisées et les éléments à reprendre.</p></article><article class="info-card"><h3>Suivi personnel</h3><p>Relier les pratiques aux dates et aux intentions du calendrier.</p></article><article class="info-card"><h3>Notes et intentions</h3><p>Écrire et retrouver les notes, intentions et réflexions liées aux pratiques.</p></article></div>';
+if(i===4)return '<div class="section-grid"><article class="info-card"><h3>Affichage du calendrier</h3><p>Choisissez le calendrier affiché par défaut.</p><select class="form-control" id="settingCalendar"><option value="egyptian" selected>Égyptien ancien</option><option value="gregorian">Grégorien</option></select></article><article class="info-card"><h3>Vues</h3><p>Jour, semaine, mois et année sont accessibles depuis le calendrier principal.</p></article><article class="info-card"><h3>Catégories et symboles</h3><p>Les catégories sont représentées par des symboles égyptiens personnalisables, sans sélecteur de couleur.</p></article><article class="info-card"><h3>Stockage central</h3><p>Univers est la seule destination prévue pour les agendas, contacts et documents. Cette application ne possède aucun stockage propre.</p></article></div>'}
+function wireAgenda(){var form=$('#agendaForm'),date=$('#agendaDate'),title=$('#agendaTitle'),category=$('#agendaCategory');date.value=key(selected);var contactSelect=$('#agendaContacts');if(contactSelect)contactSelect.innerHTML=centralContacts.map(function(c){return '<option value="'+c.id+'">'+escapeHtml(c.display_name)+(c.company?' · '+escapeHtml(c.company):'')+'</option>'}).join('');var icons=$('#iconLibrary');function chooseIcon(v){selectedIcon=v;icons.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.icon===v))})}var categoryIcons={'Personnel':'𓋹','Professionnel':'𓇋','Anniversaire':'𓇳','Médecin':'𓂀','Dentiste':'𓆸','Enfants / école':'𓆣','Rendez-vous école':'𓇋','Réunion':'𓊹','Voyage':'𓇳','Rituel':'𓆄','Rappel':'𓂀','Échéance':'𓊹'};category.addEventListener('input',function(){var match=Object.keys(categoryIcons).find(function(k){return k.toLocaleLowerCase('fr')===category.value.trim().toLocaleLowerCase('fr')});if(match)chooseIcon(categoryIcons[match])});icons.addEventListener('click',function(e){var b=e.target.closest('[data-icon]');if(!b)return;chooseIcon(b.dataset.icon)});title.addEventListener('input',function(){var p=title.selectionStart,v=title.value;if(v.length)title.value=v.charAt(0).toLocaleUpperCase('fr-FR')+v.slice(1);try{title.setSelectionRange(p,p)}catch(e){}});$('#newAgenda').onclick=function(){form.reset();date.value=key(selected);$('#agendaFormTitle').textContent='NOUVEL AGENDA / ÉVÉNEMENT';$('#agendaName').focus()};form.addEventListener('submit',async function(e){e.preventDefault();var fd=new FormData(form),name=String(fd.get('agendaName')||'').trim(),description=String(fd.get('description')||'').trim(),categoryName=String(fd.get('category')||'').trim();if(!name)return;if(!currentUser){alert('Ouvrez Univers pour retrouver votre session centrale. Aucun mot de passe ne sera demandé entre les applications.');return;}var agenda=agendas.find(function(a){return a.name.toLocaleLowerCase('fr')===name.toLocaleLowerCase('fr')});var original=agenda?JSON.parse(JSON.stringify(agenda)):null;if(!agenda){agenda={id:'a'+(crypto.randomUUID?crypto.randomUUID():Date.now()),name:name,category:categoryName,description:description,icon:selectedIcon,events:[]};agendas.push(agenda)}else{agenda.category=categoryName||agenda.category;agenda.description=description||agenda.description;agenda.icon=selectedIcon}var dateValue=fd.get('date'),startTime=fd.get('start'),endTime=fd.get('end');if(dateValue){var conflict=agendas.some(function(a){return a.events.some(function(ev){return ev.date===dateValue&&ev.start&&startTime&&ev.start<endTime&&ev.end>startTime})});if(conflict&&!confirm('Un autre événement semble chevaucher cet horaire. Ajouter quand même ?')){if(original)Object.assign(agenda,original);else agendas=agendas.filter(function(a){return a.id!==agenda.id});return;}var contactIds=Array.from($('#agendaContacts').selectedOptions).map(function(o){return o.value});var contactNames=centralContacts.filter(function(c){return contactIds.includes(c.id)}).map(function(c){return c.display_name});agenda.events.push({id:'e'+(crypto.randomUUID?crypto.randomUUID():Date.now()),title:name.charAt(0).toLocaleUpperCase('fr-FR')+name.slice(1),date:dateValue,start:startTime,end:endTime,place:fd.get('place'),repeat:fd.get('repeat'),reminders:Array.from(form.elements.reminder.selectedOptions).map(function(o){return o.value}),priority:fd.get('priority'),participants:[...contactNames,String(fd.get('participants')||'').trim()].filter(Boolean).join(', '),contactIds:contactIds,notes:description+' '+String(fd.get('notes')||''),icon:selectedIcon,category:categoryName});}try{await saveCentralAgenda(agenda);activeAgendaId=agenda.id;renderAgendaList();renderCalendar();$('#agendaFormTitle').textContent='AGENDA ENREGISTRÉ ET SYNCHRONISÉ';publish('CALENDAR_CHANGED',{action:'upsert',agendaId:agenda.id});form.reset();date.value=key(selected);}catch(error){if(original){Object.keys(agenda).forEach(function(k){delete agenda[k]});Object.assign(agenda,original);}else agendas=agendas.filter(function(a){return a.id!==agenda.id});renderAgendaList();renderCalendar();alert('Enregistrement central impossible : '+error.message);}});renderAgendaList()}
+function renderAgendaList(){var list=$('#agendaList'),day=$('#dayEvents');if(!list)return;list.innerHTML='';agendas.forEach(function(a){var b=document.createElement('button');b.className='agenda-item'+(a.id===activeAgendaId?' active':'');b.innerHTML='<span class="egypt-icon">'+a.icon+'</span><span>'+escapeHtml(a.name)+'<small>'+a.category+' · '+a.events.length+' élément(s)</small></span>';b.onclick=function(){activeAgendaId=a.id;renderAgendaList()};list.appendChild(b)});if(!agendas.length)list.innerHTML='<p class="intro">Aucun agenda créé dans cette session.</p>';if(day){day.innerHTML='';var found=[];agendas.forEach(function(a){a.events.forEach(function(e){if(e.date===key(selected))found.push(e)})});day.innerHTML=found.length?found.map(function(e){return '<div class="event-entry">'+e.icon+' <b>'+escapeHtml(e.title)+'</b><br><span>'+escapeHtml(e.date)+' · '+escapeHtml(e.start||'Horaire libre')+' · '+escapeHtml(e.place||'Lieu non précisé')+'</span></div>'}).join(''):'<p class="intro">Aucun événement pour la date sélectionnée.</p>'}}
+function escapeHtml(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+async function wireWeather(){var input=$('#weatherCity'),box=$('#weatherResult'),btn=$('#weatherSearch');btn.onclick=async function(){var q=input.value.trim();if(q.length<2){box.textContent='Saisissez au moins deux lettres.';return}box.textContent='Recherche en cours…';try{var r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=fr&format=json');var j=await r.json(),cities=j.results||[];if(!cities.length){box.textContent='Aucune ville trouvée.';return}if(cities.length>1){box.innerHTML='<p>Choisissez la ville :</p>'+cities.map(function(c,i){return '<button class="btn" data-city="'+i+'">'+escapeHtml([c.name,c.admin1,c.country].filter(Boolean).join(', '))+'</button>'}).join(' ');box.querySelectorAll('[data-city]').forEach(function(b){b.onclick=function(){loadWeather(cities[Number(b.dataset.city)])}})}else loadWeather(cities[0])}catch(e){box.textContent='Le service météo est momentanément indisponible.'}}}
+async function loadWeather(c){var box=$('#weatherResult');box.textContent='Chargement des conditions…';try{var r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.latitude+'&longitude='+c.longitude+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto');var j=await r.json(),v=j.current;weatherCity=c.name;$('#weatherSummary').textContent=c.name+' · '+Math.round(v.temperature_2m)+' °C';box.innerHTML='<div class="info-card"><h3>'+escapeHtml(c.name)+' · '+Math.round(v.temperature_2m)+' °C</h3><p>Ressenti '+Math.round(v.apparent_temperature)+' °C · Humidité '+v.relative_humidity_2m+' % · Vent '+v.wind_speed_10m+' km/h</p></div><div class="section-grid">'+j.daily.time.map(function(d,i){return '<div class="info-card"><h3>'+new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'short'})+'</h3><p>'+j.daily.temperature_2m_max[i]+'° / '+j.daily.temperature_2m_min[i]+'°</p></div>'}).join('')+'</div>'}catch(e){box.textContent='Impossible de charger la météo pour le moment.'}}
+function wireSettings(){var s=$('#settingCalendar');s.value=system;s.onchange=function(){system=s.value;$('#calendarSystem').value=system;renderCalendar()}}
+$('#prev').onclick=function(){if(view==='day')selected.setDate(selected.getDate()-1);else if(view==='week')selected.setDate(selected.getDate()-7);else changeMonth(view==='year'?-12:-1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
+$('#next').onclick=function(){if(view==='day')selected.setDate(selected.getDate()+1);else if(view==='week')selected.setDate(selected.getDate()+7);else changeMonth(view==='year'?12:1);if(view==='day'||view==='week')cursor=new Date(selected);renderCalendar()};
+$('#today').onclick=function(){cursor=new Date(now);selected=new Date(now);renderCalendar()};
+$('#calendarSystem').onchange=function(){system=this.value;renderCalendar()};
+$('#views').onclick=function(e){if(e.target.dataset.view){view=e.target.dataset.view;renderCalendar()}};
+$('#weatherQuick').onclick=function(){openSection(2)};
+drawWheel();drawNile(selected.getMonth());renderCalendar();initializeCalendarSync();
+</script>
+</body></html>
