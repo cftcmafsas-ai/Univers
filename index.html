@@ -133,14 +133,5 @@ main{position:relative;z-index:1;max-width:1600px;margin:auto;padding:34px 4.1% 
  edge.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();edge.classList.toggle('keyboard-open');}});
 })();
 </script>
-<script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {publish,subscribe} from '/assets/mon-univers-sync.js';
-const supabase=createClient('https://lsvfgknxxbhpsgptfxwt.supabase.co','sb_publishable_EOu9Iteyr3zDCkWOMGzSUA_-6SM04ZM',{auth:{storage:sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-async function shareSession(){const {data:{session}}=await supabase.auth.getSession();if(session)publish('SESSION_RESPONSE',{access_token:session.access_token,refresh_token:session.refresh_token,app:'mon-univers'});}
-subscribe('SESSION_REQUEST',shareSession);
-supabase.auth.onAuthStateChange((event,session)=>{if(session)publish('SESSION_RESPONSE',{access_token:session.access_token,refresh_token:session.refresh_token,app:'mon-univers'});});
-shareSession();
-</script>
 </body>
 </html>
