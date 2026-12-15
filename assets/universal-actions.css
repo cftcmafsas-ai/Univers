@@ -1,4 +1,4 @@
-/* Système commun Mon Univers : icônes SVG à tracés arrondis et menus contextuels */
+/* Système commun Univers : icônes SVG à tracés arrondis et menus contextuels */
 .mu-action-svg{display:inline-block!important;width:clamp(14px,1em,18px)!important;height:clamp(14px,1em,18px)!important;max-width:18px!important;max-height:18px!important;min-width:14px!important;min-height:14px!important;flex:0 0 auto!important;overflow:visible!important;vertical-align:middle!important;color:var(--mu-action-accent)!important}
 .mu-action-svg path{fill:none!important;stroke:var(--mu-action-accent)!important;stroke-width:2.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 button[data-mu-icon-ready="1"],[role=button][data-mu-icon-ready="1"],a.button[data-mu-icon-ready="1"],.btn[data-mu-icon-ready="1"],label.up[data-mu-icon-ready="1"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.45em!important;line-height:1.25!important}
