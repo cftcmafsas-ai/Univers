@@ -1,109 +1,94 @@
-# Organisation centrale d’UNIVERS
+# Mode de fonctionnement central d’UNIVERS
 
-Ce document fixe l’organisation cible du système. UNIVERS est l’unique centre de pilotage, d’authentification, d’autorisations et de stockage. Les applications ne créent pas de comptes, de sessions ou de stockages indépendants.
+Ce document décrit le fonctionnement de base à construire dans le site UNIVERS. Il ne couvre pas AUTH, les comptes, les mots de passe, les sessions ni la connexion des utilisateurs : ces sujets sont volontairement hors périmètre pour le moment.
 
-## 1. Applications actives
+## 1. Rôle d’UNIVERS
 
-Seules ces trois applications sont actives dans l’organisation actuelle :
+UNIVERS est le centre de pilotage et le point de passage commun des applications. Il doit :
+- présenter le registre officiel des applications et leur état actif ou désactivé ;
+- ouvrir les applications actives depuis une interface centrale ;
+- fournir le mécanisme commun d’échange entre applications ;
+- transmettre les demandes et événements d’une application à une autre ;
+- servir de point d’accès aux services et aux données centrales existants ;
+- éviter que chaque application développe son propre système de communication ou son propre stockage.
 
-| Application | Rôle |
-|---|---|
-| UNIVERS NUAGE | Fichiers, dossiers, photos, documents et messagerie |
-| UNIVERS CONTACT INTELLIGENT | Carnet central, fiches et historique des échanges |
-| UNIVERS CALENDRIER | Agenda et événements |
+UNIVERS ne doit pas recréer les fonctions métier déjà assurées par les applications.
 
-Toute autre application visible dans l’interface doit rester désactivée tant qu’elle n’a pas été reconstruite et raccordée. Elle ne doit pas être présentée comme une application active.
+## 2. Applications actives
 
-## 2. Responsabilités d’UNIVERS
+Seules ces trois applications sont actives :
+1. **UNIVERS NUAGE** — fichiers, dossiers, photos, documents et messagerie.
+2. **UNIVERS CONTACT INTELLIGENT** — carnet central, fiches et historique des échanges.
+3. **UNIVERS CALENDRIER** — agenda et événements.
 
-UNIVERS est responsable de :
+Toutes les autres entrées restent désactivées tant qu'elles ne sont pas reconstruites et raccordées. Elles ne doivent pas être présentées comme des applications actives.
 
-1. **Identité et session** — un seul compte Supabase Auth et une seule session ouverte depuis UNIVERS. Une application intégrée reçoit le contexte d’accès central ; elle ne demande pas un second mot de passe et ne crée pas une autre session.
-2. **Registre des applications** — liste officielle des applications, leurs adresses, leur état actif/inactif et leurs droits.
-3. **Autorisations** — UNIVERS décide quelles applications et quelles fonctions sont accessibles à l’utilisateur.
-4. **Stockage** — les fichiers et dossiers restent dans le stockage central. Les applications ne possèdent aucun stockage indépendant.
-5. **Données communes** — contacts, événements de communication, préférences et données des applications sont conservés dans le backend central.
-6. **Connexions externes** — les autorisations accordées aux services externes sont gérées centralement.
-7. **Communication entre applications** — UNIVERS transmet les événements utiles aux autres applications sans créer de comptes ou de données parallèles.
+Adresses officielles :
+- UNIVERS : https://univers.rodolphetorrestirado.com/
+- UNIVERS NUAGE : https://univers-nuage.rodolphetorrestirado.com/
+- UNIVERS CONTACT INTELLIGENT : https://univers-contact-intelligent.rodolphetorrestirado.com/
+- UNIVERS CALENDRIER : https://univers-calendrier.rodolphetorrestirado.com/
 
-## 3. Organisation technique cible
+## 3. Mécanisme commun de communication
 
-Les fonctions ci-dessous sont des responsabilités logiques. Elles peuvent être réparties dans plusieurs fonctions serveur ; il ne faut pas créer une fonction différente pour chaque application si le même service central peut être réutilisé.
+Le cœur d’UNIVERS doit fournir une interface commune de communication, réutilisable par les trois applications et par toute application future.
 
-| Service central | Responsabilité | Base existante à réutiliser |
-|---|---|---|
-| Identité et accès | Vérifier la session, identifier l’utilisateur, contrôler les droits | Supabase Auth, `profiles`, `managed_apps`, `app_access` |
-| Registre | Déclarer les trois applications actives et leurs adresses | `managed_apps` |
-| Données communes | Enregistrer les données et préférences des applications | `app_records`, `app_preferences` |
-| Stockage central | Lire, déposer, déplacer et organiser les fichiers | `app-storage`, `files`, `folders`, buckets existants |
-| Synchronisation | Suivre les appareils, les transferts, les versions et les conflits | `storage-sync-manifest`, tables `storage_sync_*` |
-| Contacts | Gérer les fiches et leurs rapprochements | `central-contacts`, `central_contacts` |
-| Historique des échanges | Centraliser les appels, messages, pièces jointes et événements | `communication_events` et tables associées |
-| Connexions externes | Gérer les autorisations et connexions de services | `service_connections` et états OAuth existants |
+### Dans un même site / une même origine
+- BroadcastChannel diffuse les événements entre les onglets et fenêtres de même origine.
+- Le nom du canal et le format des messages sont définis une seule fois dans le cœur d’UNIVERS.
+- Les messages portent un type d’événement, une application émettrice, une date et les données strictement nécessaires.
 
-Les tables et les fichiers stockés sont des données : ils ne doivent pas être supprimés lors du nettoyage des anciennes fonctions.
+### Entre les sous-domaines des applications
+Les sous-domaines NUAGE, CONTACT INTELLIGENT et CALENDRIER sont des origines web différentes. BroadcastChannel ne traverse pas cette séparation à lui seul.
 
-## 4. Échanges entre les applications
+Le cœur d’UNIVERS doit donc prévoir un relais sécurisé entre l'interface centrale et les applications intégrées :
+- échange par messages de fenêtre (postMessage) ;
+- liste explicite des trois origines autorisées ;
+- vérification de l'origine et de la fenêtre émettrice à chaque message ;
+- rejet des messages inconnus ou provenant d'une origine non autorisée ;
+- aucune transmission de mot de passe, de clé secrète ou de jeton dans les messages.
 
-Le mécanisme commun côté navigateur doit être intégré au cœur d’UNIVERS et réutilisé par les applications :
+Le mécanisme commun doit permettre notamment à NUAGE de signaler un nouveau document, à CONTACT INTELLIGENT de signaler une mise à jour de fiche et à CALENDRIER de signaler un événement créé ou modifié.
 
-- **BroadcastChannel** sert aux échanges entre onglets et fenêtres de même origine.
-- Les trois applications ont actuellement des sous-domaines différents. BroadcastChannel ne traverse pas ces origines différentes à lui seul.
-- Pour une application intégrée dans UNIVERS, le shell central doit relayer les messages avec `postMessage`, en vérifiant strictement l’origine et la fenêtre émettrice.
-- Pour les échanges qui doivent fonctionner entre appareils ou survivre à la fermeture du navigateur, le backend central et Supabase Realtime assurent la transmission et la persistance.
+### Persistance et échanges entre appareils
+BroadcastChannel et les messages de fenêtre ne servent qu'à communiquer dans le navigateur. Les informations qui doivent être conservées ou partagées entre appareils restent dans les services et le stockage central existants. Supabase Realtime peut transmettre les changements lorsque le service central correspondant est effectivement utilisé.
 
-BroadcastChannel fait donc partie du mécanisme commun, mais ne remplace ni le relais sécurisé entre domaines ni la synchronisation centrale.
+## 4. Services centraux existants à réutiliser
 
-## 5. État constaté dans le backend existant
+- app-storage : opérations sur les fichiers et dossiers.
+- app-records : enregistrements communs des applications.
+- app-preferences : préférences des applications.
+- central-contacts : gestion des contacts centraux.
+- storage-sync-manifest : suivi de synchronisation des fichiers ; son ancienne adresse de site doit être corrigée avant utilisation.
 
-### À conserver et remettre en service dans l’organisation centrale
+Les tables, les enregistrements, les fichiers et les buckets existants sont des données à préserver. Le présent travail ne doit ni les vider ni les supprimer.
 
-- `app-storage` : service de gestion du stockage.
-- `app-records` : service de données communes des applications.
-- `app-preferences` : service de préférences communes.
-- `central-contacts` : service de contacts.
-- `storage-sync-manifest` : service de synchronisation, à corriger notamment pour son ancienne adresse d’origine.
+## 5. Éléments techniques à traiter séparément
 
-### Anciens points d’entrée neutralisés
+Les fonctions serveur suivantes ont été examinées et leur code actuel renvoie une erreur HTTP 410 au lieu d'assurer le service annoncé :
+- create-app-session
+- register-managed-app
+- manage-central-users
+- manage-app-service-permissions
+- service-connections
+- communication-hub
+- contacts-hub
+- mon-nuage-messaging-hub
 
-Les fonctions suivantes répondent actuellement par une erreur HTTP 410 et ne réalisent plus leur fonction :
+Elles ne font pas partie du mécanisme de communication navigateur à construire. Leur retrait éventuel est une opération distincte, à faire seulement après vérification de leurs références et dépendances. Ne supprimer aucune table ou donnée pour les retirer.
 
-- `create-app-session`
-- `register-managed-app`
-- `manage-central-users`
-- `manage-app-service-permissions`
-- `service-connections`
-- `communication-hub`
-- `contacts-hub`
-- `mon-nuage-messaging-hub`
+## 6. Ordre de réalisation
 
-Elles sont candidates au retrait après vérification de toutes les références et dépendances. Leur présence dans la liste des fonctions ne signifie pas qu’elles sont opérationnelles.
+1. Construire dans le dépôt UNIVERS le cœur navigateur commun : registre des trois applications, ouverture depuis le centre, BroadcastChannel, format des événements et relais contrôlé entre origines.
+2. Vérifier ce cœur dans UNIVERS, sans modifier les dépôts des trois applications.
+3. Préparer le mode d'intégration commun que chaque application réutilisera.
+4. Raccorder ensuite UNIVERS NUAGE, UNIVERS CONTACT INTELLIGENT et UNIVERS CALENDRIER, sans changer leurs données ni leurs fonctions métier.
+5. Vérifier les échanges entre les trois applications et la conservation des données par les services centraux existants.
 
-### Éléments à préserver
+## 7. Limites de cette étape
 
-- Les tables de contacts, communications, fichiers, dossiers, synchronisation, connexions et préférences.
-- Les buckets de stockage existants.
-- Les fonctions actives qui ont encore un rôle utile, même si leur raccordement doit être revu.
-- Les mécanismes de sécurité et les règles RLS existantes.
-
-## 6. Blocage identifié à corriger
-
-Le contrôle d’accès actuellement partagé par `app-storage`, `app-records` et `app-preferences` vérifie le jeton Supabase puis cherche une autorisation dans `app_access`, reliée à `managed_apps`.
-
-Lors de l’inventaire, les tables `managed_apps` et `app_access` ne contenaient aucune ligne. Dans cet état, ces fonctions ne peuvent pas reconnaître les trois applications via ce mécanisme. Le registre et les autorisations centrales doivent donc être initialisés proprement avant de raccorder les applications.
-
-## 7. Ordre de réalisation
-
-1. Stabiliser le cœur UNIVERS : session unique, registre des trois applications, autorisations et relais de communication.
-2. Vérifier les services centraux et leurs règles d’accès sans toucher aux données.
-3. Retirer les anciens points d’entrée neutralisés uniquement après vérification de leurs appels et dépendances.
-4. Raccorder UNIVERS NUAGE, UNIVERS CONTACT INTELLIGENT et UNIVERS CALENDRIER au même mécanisme.
-5. Vérifier le parcours complet depuis UNIVERS, puis les échanges entre applications et la synchronisation entre appareils.
-
-## 8. Règles de nettoyage
-
-- Aucun compte, fichier, dossier, bucket, table ou enregistrement central n’est supprimé dans le cadre du nettoyage du code.
-- Aucun nouveau projet Supabase n’est créé.
+- AUTH, comptes, mots de passe, sessions et connexion utilisateur sont hors périmètre.
+- Aucun nouveau projet Supabase.
+- Aucune suppression de table, bucket, compte, fichier ou enregistrement.
 - Les modifications du site passent par GitHub ; aucune intervention dans le tableau de bord Cloudflare.
-- Une fonction ne doit être supprimée qu’après vérification de ses appels, tâches planifiées, déclencheurs et dépendances.
-- Les applications inactives restent désactivées et ne sont pas reconstruites dans cette étape.
+- Les applications inactives ne sont pas reconstruites pendant cette étape.
