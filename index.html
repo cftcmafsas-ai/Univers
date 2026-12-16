@@ -58,12 +58,7 @@ main{position:relative;z-index:1;max-width:1600px;margin:auto;padding:34px 4.1% 
  </section>
  <section aria-label="Applications et modules">
   <h2 class="section-title">Vos espaces</h2>
-  <div class="apps" id="appCards">
-   <article class="app-card" data-search="univers calendrier agenda égyptien dates"><span class="app-icon">▦</span><strong>UNIVERS CALENDRIER</strong><span class="sub">Calendrier &amp; agenda</span><p>Votre espace calendrier</p></article>
-   
-   <article class="app-card" data-search="univers nuage stockage cloud documents photos"><span class="app-icon">☁</span><strong>UNIVERS NUAGE</strong><span class="sub">Fichiers &amp; documents</span><p>Espace centralisé dans Univers</p></article>
-   <article class="app-card" data-search="Univers NAVE navigation"><span class="app-icon">⌘</span><strong>UNIVERS NAVE</strong><span class="sub">Navigation</span><p>Votre espace de navigation</p></article>
-  </div>
+  <div class="apps" id="appCards"></div>
  </section>
  <div class="orbit-art" aria-hidden="true">
   <svg viewBox="0 0 520 380">
@@ -83,56 +78,18 @@ main{position:relative;z-index:1;max-width:1600px;margin:auto;padding:34px 4.1% 
   <section class="pilot-view" id="applicationsView">
    <div class="pilot-head"><span>MES APPLICATIONS</span><span aria-hidden="true">✦</span></div>
    <div class="central-pill"><i class="pulse"></i> Univers · centre central</div>
-   <h2 class="group-title">Mes applications</h2>
-   <nav class="app-list" aria-label="Mes applications">
-    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">☁</span>Univers Nuage · adresse à raccorder</div>
-    <a class="panel-item" href="https://ma-musique.rodolphetorrestirado.com/"><span class="qicon">♫</span>Univers Musique</a>
-    <a class="panel-item" href="https://mon-appli-tv.pages.dev/"><span class="qicon">▣</span>Univers Film et séries</a>
-    <a class="panel-item" href="https://ma-gestion-web.rodolphetorrestirado.com/"><span class="qicon">▤</span>Univers Gestion</a>
-    <a class="panel-item" href="https://espace-creatif.rodolphetorrestirado.com/"><span class="qicon">✧</span>Univers Espace Créatif</a>
-   </nav>
-   <h2 class="group-title">Applications secondaires</h2>
-   <nav class="app-list" aria-label="Applications secondaires">
-    <a class="panel-item" href="https://go-pro.rodolphetorrestirado.com/"><span class="qicon">◉</span>GoPro</a>
-    <a class="panel-item" href="https://guerisseur-dame.rodolphetorrestirado.com/"><span class="qicon">✧</span>Guérisseur d'Âme</a>
-   </nav>
-   <h2 class="group-title">Mes autres applications</h2>
-   <nav class="app-list" aria-label="Mes autres applications">
-    <a class="panel-item" href="https://www.facebook.com/"><span class="qicon">f</span>Facebook</a>
-    <a class="panel-item" href="https://web.whatsapp.com/"><span class="qicon">◌</span>WhatsApp</a>
-    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">＋</span>Autres applications à ajouter</div>
-   </nav>
+   <h2 class="group-title">Applications actives</h2>
+   <nav class="app-list" id="universActiveApps" aria-label="Applications actives"></nav>
    <button class="switch-button" id="showControl" type="button">CENTRE DE PILOTAGE</button>
   </section>
   <section class="pilot-view" id="controlView" hidden>
    <div class="pilot-head"><span>CENTRE DE PILOTAGE</span><span aria-hidden="true">✦</span></div>
    <div class="central-pill"><i class="pulse"></i> Commandes centrales d’Univers</div>
-   <nav class="control-list" aria-label="Outils du centre de pilotage">
-    
-    <a class="panel-item" href="https://univers-calendrier.rodolphetorrestirado.com/"><span class="qicon">▦</span>Univers Calendrier</a>
-    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">⌘</span>Univers NAVE</div>
-    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">▥</span>Univers Entreprise</div>
-    <div class="panel-item disabled" aria-disabled="true"><span class="qicon">⚙</span>Paramètres</div>
-   </nav>
+   <nav class="control-list" id="universControlApps" aria-label="Applications pilotées par UNIVERS"></nav>
    <button class="switch-button" id="showApplications" type="button">PANNEAU DE PILOTAGE</button>
   </section>
  </aside>
 </div>
-<script>
-(function(){
- const input=document.getElementById('appSearch');
- const cards=Array.from(document.querySelectorAll('#appCards .app-card'));
- input.addEventListener('input',function(){
-  const q=this.value.trim().toLocaleLowerCase('fr');
-  cards.forEach(function(card){const hay=(card.innerText+' '+(card.dataset.search||'')).toLocaleLowerCase('fr');card.hidden=!!q&&!hay.includes(q);});
- });
- const apps=document.getElementById('applicationsView');
- const control=document.getElementById('controlView');
- document.getElementById('showControl').addEventListener('click',function(){apps.hidden=true;control.hidden=false;});
- document.getElementById('showApplications').addEventListener('click',function(){control.hidden=true;apps.hidden=false;});
- const edge=document.querySelector('.pilot-edge');
- edge.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();edge.classList.toggle('keyboard-open');}});
-})();
-</script>
+<script src="./univers-core.js"></script>
 </body>
 </html>
