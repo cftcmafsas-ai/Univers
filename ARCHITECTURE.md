@@ -77,15 +77,37 @@ Les fonctions serveur suivantes ont été examinées et leur code actuel renvoie
 
 Elles ne font pas partie du mécanisme de communication navigateur à construire. Leur retrait éventuel est une opération distincte, à faire seulement après vérification de leurs références et dépendances. Ne supprimer aucune table ou donnée pour les retirer.
 
-## 6. Ordre de réalisation
+## 6. État de réalisation du cœur UNIVERS
 
-1. Construire dans le dépôt UNIVERS le cœur navigateur commun : registre des trois applications, ouverture depuis le centre, BroadcastChannel, format des événements et relais contrôlé entre origines.
-2. Vérifier ce cœur dans UNIVERS, sans modifier les dépôts des trois applications.
-3. Préparer le mode d'intégration commun que chaque application réutilisera.
-4. Raccorder ensuite UNIVERS NUAGE, UNIVERS CONTACT INTELLIGENT et UNIVERS CALENDRIER, sans changer leurs données ni leurs fonctions métier.
-5. Vérifier les échanges entre les trois applications et la conservation des données par les services centraux existants.
+### Déjà ajouté dans le dépôt UNIVERS
 
-## 7. Limites de cette étape
+- `univers-apps.json` : registre central des trois applications actives. Les cartes et listes de l'interface sont générées depuis ce registre ; une future application autorisée pourra être ajoutée au registre sans réécrire les listes de l'interface.
+- `univers-core.js` : interface JavaScript commune exposée sous `window.UNIVERS`, avec registre consultable, ouverture centralisée, publication et réception d'événements.
+- `BroadcastChannel` : canal commun `univers-central-v1` pour les onglets de même origine.
+- Relais `postMessage` : envoi vers les fenêtres d'applications ouvertes par UNIVERS et réception limitée aux trois origines déclarées et aux fenêtres suivies.
+- `index.html` : l'interface charge désormais le cœur et affiche uniquement les trois applications actives depuis le registre.
+
+### Vérifications effectuées
+
+- Les trois fichiers ont été relus après écriture dans GitHub.
+- Le fichier JavaScript passe une vérification de syntaxe.
+- Le registre JSON est valide et contient exactement les trois applications actives.
+- L'interface charge le cœur et contient les trois emplacements de rendu attendus.
+
+### Ce qui n'est pas encore raccordé
+
+- Les trois applications ne reçoivent pas encore ce mécanisme tant que leur propre code n'a pas été raccordé. Cette étape vient après la validation du cœur UNIVERS.
+- Le service de stockage central n'est pas encore utilisable depuis l'interface : les fonctions serveur existantes exigent un contexte d'autorisation. Aucun accès non sécurisé ni clé secrète n'a été ajouté au navigateur. Le cœur expose une façade qui signale explicitement que ce raccordement reste à faire.
+- Le relais entre domaines ne peut échanger qu'avec les fenêtres ouvertes et suivies par UNIVERS ; les applications devront ensuite intégrer le récepteur commun.
+
+## 7. Ordre de réalisation
+
+1. Terminer le cœur central d'UNIVERS, notamment le raccordement sécurisé au stockage central existant.
+2. Vérifier le cœur et son fonctionnement sur le site UNIVERS.
+3. Raccorder ensuite UNIVERS NUAGE, UNIVERS CONTACT INTELLIGENT et UNIVERS CALENDRIER au même mécanisme, sans changer leurs données ni leurs fonctions métier.
+4. Vérifier les échanges entre les trois applications et la conservation des données par les services centraux existants.
+
+## 8. Limites de cette étape
 
 - AUTH, comptes, mots de passe, sessions et connexion utilisateur sont hors périmètre.
 - Aucun nouveau projet Supabase.
